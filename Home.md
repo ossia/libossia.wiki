@@ -27,6 +27,6 @@ In the docker image :
     
 In the host :
 
-    docker cp ossia:/build/OSSIA/ossia-pd/ossia.arm .
+    docker cp ossia:/build/OSSIA/ossia-pd/ossia.l_arm .
     
     
