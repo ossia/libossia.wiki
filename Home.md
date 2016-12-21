@@ -1,5 +1,27 @@
 Welcome to the API wiki!
 
+### Building the API and tests on macOS with QtCreator ###
+
+* First, ensure that you have the latest Xcode installed and up-to-date.
+* Install [Homebrew](https://brew.sh)
+* In a terminal, run : 
+```
+brew update
+brew install wget cmake boost qt5
+```
+
+* Clone the https://github.com/OSSIA/API repository with all its submodules : 
+```
+git clone --recursive https://github.com/OSSIA/API
+```
+
+Then in QtCreator, open `API/CMakeLists.txt`.
+
+To enable the tests and examples, once the project is open: 
+* Go to the `Projects` pane on the left bar
+* In the list of Settings - Values, check `OSSIA_TESTING` and `OSSIA_EXAMPLES`
+* Press "Apply Configuration Changes"
+
 ### Building the PureData external for Raspberry Pi 2/3 : 
 
 In the host :
