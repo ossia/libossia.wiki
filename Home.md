@@ -26,10 +26,14 @@ To enable the tests and examples, once the project is open:
 
 ### Building the PureData external for Raspberry Pi 2/3 : 
 
-In the host :
+The Docker image is an ARM image. It means that the host must support executing ARM code.
+Thankfully, `qemu` allows just that.
+First install the `binfmt-support` package (name may vary across ARM distro). Then: 
+
+    update-binfmts --enable qemu-arm
 
     docker pull iscore/iscore-raspberry-sdk:latest
-    docker run --name ossia -it iscore/iscore-raspberry-sdk /bin/bash
+    docker run --name ossia -it iscore/iscore-rpi-sdk /bin/bash
 
 In the docker image : 
 
