@@ -30,20 +30,20 @@ To enable the tests and examples, once the project is open:
 * Download the latest [Boost](http://www.boost.org/). Choose `.zip` or `.7z` extension. Extract it somewhere.
 * (Optional, required for tests) Download [Qt](https://www.qt.io/download-open-source/) and install it. 
 * Clone the repository with your favorite Git client, and ensure that all the submodules are cloned. The command line version is : 
-
+```
     git clone --recursive https://github.com/OSSIA/API
-
+```
 * Run a Visual Studio command prompt (for instance `VS2015 x86 Native Tools`).
 * Find and save where the various libraries you installed are. For instance: 
-
-    set BOOST_ROOT=c:\boost_1_62 # Should contain "boost", "doc", "libs"...
-    set QTDIR=c:\Qt\5.7\msvc2015 # Should contain "bin", "doc", "include"...
-    set API_DIR=c:\Users\Myself\GitHub\API # Where the API was cloned.
-
+```
+   set BOOST_ROOT=c:\boost_1_62 # Should contain "boost", "doc", "libs"...
+   set QTDIR=c:\Qt\5.7\msvc2015 # Should contain "bin", "doc", "include"...
+   set API_DIR=c:\Users\Myself\GitHub\API # Where the API was cloned.
+```
 * Create a build folder, and inside, run : 
-
-    cmake -DOSSIA_EXAMPLES=1 -DOSSIA_TESTING=1 -DBOOST_ROOT="%BOOST_ROOT%" -DCMAKE_PREFIX_PATH="%QTDIR%/lib/cmake/Qt5" "%API_DIR%"
-
+```
+   cmake -DOSSIA_EXAMPLES=1 -DOSSIA_TESTING=1 -DBOOST_ROOT="%BOOST_ROOT%" -DCMAKE_PREFIX_PATH="%QTDIR%/lib/cmake/Qt5" "%API_DIR%"
+```
 Now CMake should have generated a Visual Studio solution (`.sln`) in this folder, that you can use for compiling and running.
 
 **_Note: The next iteration of Visual Studio (2017) will have a built-in CMake support so this command-line step won't be necessary._**
