@@ -17,6 +17,8 @@ git clone --recursive https://github.com/OSSIA/API
 
 Then in QtCreator, open `API/CMakeLists.txt`.
 
+#### Note : If QtCreator complains about CMake, be sure to [follow this set-up guide](http://doc.qt.io/qtcreator/creator-project-cmake.html).
+
 To enable the tests and examples, once the project is open: 
 * Go to the `Projects` pane on the left bar
 * In the list of Settings - Values, check `OSSIA_TESTING` and `OSSIA_EXAMPLES`
