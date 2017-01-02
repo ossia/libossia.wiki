@@ -56,7 +56,7 @@ First install the `binfmt-support` package (name may vary across ARM distro). Th
 
     update-binfmts --enable qemu-arm
 
-    docker pull iscore/iscore-raspberry-sdk:latest
+    docker pull iscore/iscore-rpi-sdk:latest
     docker run --name ossia -it iscore/iscore-rpi-sdk /bin/bash
 
 In the docker image : 
