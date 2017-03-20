@@ -10,9 +10,9 @@ brew update
 brew install wget cmake boost qt5
 ```
 
-* Clone the https://github.com/OSSIA/API repository with all its submodules : 
+* Clone the https://github.com/OSSIA/libossia repository with all its submodules : 
 ```
-git clone --recursive https://github.com/OSSIA/API
+git clone --recursive https://github.com/OSSIA/libossia
 ```
 
 Then in QtCreator, open `API/CMakeLists.txt`.
