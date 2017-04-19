@@ -1,6 +1,6 @@
-Welcome to the API wiki!
+Welcome to the libossia wiki!
 
-### Building the API and tests on macOS with QtCreator ###
+### Building libossia and tests on macOS with QtCreator ###
 
 * First, ensure that you have the latest Xcode installed and up-to-date.
 * Install [Homebrew](https://brew.sh)
@@ -15,7 +15,7 @@ brew install wget cmake boost qt5
 git clone --recursive https://github.com/OSSIA/libossia
 ```
 
-Then in QtCreator, open `API/CMakeLists.txt`.
+Then in QtCreator, open `libossia/CMakeLists.txt`.
 
 _**Note : If QtCreator complains about CMake, be sure to [follow this set-up guide](http://doc.qt.io/qtcreator/creator-project-cmake.html).**_
 
@@ -24,25 +24,25 @@ To enable the tests and examples, once the project is open:
 * In the list of Settings - Values, check `OSSIA_TESTING` and `OSSIA_EXAMPLES`
 * Press "Apply Configuration Changes"
 
-### Building the API and tests on MS Windows with Visual Studio ###
+### Building libossia & tests on MS Windows with Visual Studio ###
 * First, ensure that you have the latest Visual Studio installed and up-to-date.
 * Install [CMake](https://cmake.org/download/) or update it if you have not already. Be sure to add it to PATH when the installer asks for it.
 * Download the latest [Boost](http://www.boost.org/). Choose `.zip` or `.7z` extension. Extract it somewhere.
 * (Optional, required for tests) Download [Qt](https://www.qt.io/download-open-source/) and install it. 
 * Clone the repository with your favorite Git client, and ensure that all the submodules are cloned. The command line version is : 
 ```
-    git clone --recursive https://github.com/OSSIA/API
+    git clone --recursive https://github.com/OSSIA/libossia
 ```
 * Run a Visual Studio command prompt (for instance `VS2015 x86 Native Tools`).
 * Find and save where the various libraries you installed are. For instance: 
 ```
    set BOOST_ROOT=c:\boost_1_62 # Should contain "boost", "doc", "libs"...
    set QTDIR=c:\Qt\5.7\msvc2015 # Should contain "bin", "doc", "include"...
-   set API_DIR=c:\Users\Myself\GitHub\API # Where the API was cloned.
+   set LIBOSSIA_DIR=c:\Users\Myself\GitHub\libossia # Where libossia was cloned.
 ```
 * Create a build folder, and inside, run : 
 ```
-   cmake -DOSSIA_EXAMPLES=1 -DOSSIA_TESTING=1 -DBOOST_ROOT="%BOOST_ROOT%" -DCMAKE_PREFIX_PATH="%QTDIR%/lib/cmake/Qt5" "%API_DIR%"
+   cmake -DOSSIA_EXAMPLES=1 -DOSSIA_TESTING=1 -DBOOST_ROOT="%BOOST_ROOT%" -DCMAKE_PREFIX_PATH="%QTDIR%/lib/cmake/Qt5" "%LIBOSSIA_DIR%"
 ```
 Now CMake should have generated a Visual Studio solution (`.sln`) in this folder, that you can use for compiling and running.
 
@@ -64,11 +64,11 @@ In the docker image :
     export PATH=/opt/gcc-6/bin:/opt/cmake/bin:$PATH
     export LD_LIBRARY_PATH=/opt/gcc-6/lib
     
-    git clone --recursive https://github.com/OSSIA/API
+    git clone --recursive https://github.com/OSSIA/libossia
     
     (
       mkdir -p build; cd build
-      cmake ../API \
+      cmake ../libossia \
           -DCMAKE_C_COMPILER=/opt/gcc-6/bin/gcc \
           -DCMAKE_CXX_COMPILER=/opt/gcc-6/bin/g++ \
           -DBOOST_ROOT=/opt/boost_1_62_0 \
@@ -83,3 +83,25 @@ In the host :
     
 For reference, [here is an ArchLinux set-up guide for ARM qemu + Docker](https://gist.github.com/Manu343726/ca0ceb224ea789415387).
     
+### Building from Android
+
+Requirements: 
+
+* Android NDK. Last tested with NDK r14b.
+
+Since version 3.7, CMake provides built-in Android support.
+A toolchain file is provided with libossia; it should be modified according to the installation path of the Android NDK.
+
+To compile, run:
+
+    (
+    mkdir -p build; cd build
+    cmake ../libossia \
+          -DCMAKE_TOOLCHAIN_FILE=../libossia/CMake/android_toolchain.cmake \
+          -DCMAKE_BUILD_TYPE=Release \
+          # If Qt bindings are used: \
+          -DCMAKE_PREFIX_PATH=~/Qt/5.8/android_armv7/lib/cmake/Qt5/ \              
+          -DCMAKE_SHARED_LINKER_FLAGS="-static-libstdc++" 
+
+    make -j8
+    )
