@@ -1,13 +1,13 @@
 Some devices in libossia can be specified through a high-level scripting language based on Javascript: QML.
 This allows to map protocols that are more low-level than protocols for which a tree structure is implicit such as OSC.
 
-### Learning QML
+## Learning QML
 
 QML is first and foremost an UI language, hence most tutorials cover this aspect.
 The best reference available is the [QML Book](http://qmlbook.github.io/).
 Qt's [QML reference](http://doc.qt.io/qt-5/qmlreference.html) can also be useful.
 
-### Using QML in libossia
+## Using QML in libossia
 
 Three protocols are currently based on QML : 
 
@@ -74,7 +74,7 @@ A node of the tree has the following API:
 Not all fields have to be provided.
 Additionally, the protocols have special functions that can be provided in each node: `request`, `openListening`, `closeListening`.
 
-#### Sending values
+### Sending values
 
 The `request` attribute can be either a function or a string.
 It corresponds to what will be sent through the protocol when a value 
@@ -99,7 +99,7 @@ If the pushed value is 3.56, the sent message will be
     { "ping": 3.56 }
 
 
-#### Receiving messages
+### Receiving messages
 
 The `onMessage` function is called when a message is received through the protocol.
 It is up to the user to parse the message and take the relevant actions on the device.
