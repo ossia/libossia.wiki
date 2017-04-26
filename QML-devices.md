@@ -15,7 +15,12 @@ Three protocols are currently based on QML :
 * Serial
 * WebSockets
 
-Planned future protocols are raw TCP, raw UDP, raw ArtNet.
+Planned future protocols are:
+
+* Raw TCP
+* Raw UDP
+* Raw ArtNet
+* HID
 
 QML scripts have the general following structure:
 
