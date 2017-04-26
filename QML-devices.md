@@ -114,3 +114,24 @@ function onMessage(value)
     return [ { address: "/toto", value: 3.14 } ];
 }
 ```
+
+## Websocket protocol
+
+No specificities
+
+## Serial protocol
+
+No specificities
+
+## HTTP protocol
+
+The HTTP protocol is a request-response protocol.
+Hence, instead of a global `onMessage` function, each node provides a function that will be called when the answer is received.
+
+For instance: 
+
+    type: Ossia.Int
+    request: "https://jsonplaceholder.typicode.com/todos/$val" // try for instance with 3 or 4
+    answer: function(json) { // this website just returns some json
+        return [ { address: "/toto", value: JSON.parse(json).title } ]
+    }
