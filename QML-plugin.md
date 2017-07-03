@@ -6,4 +6,4 @@
 
 * `make`
 * Create a folder `Ossia` in `~/Qt/5.9/gcc_64/qml/
-* Inside, copy (or better, symlink) the whole content of `libossia/OSSIA/ossia-qt/qml` as well as `libossia.so`.
+* Inside, copy (or better, symlink) the whole content of `libossia/OSSIA/ossia-qt/Ossia` as well as `libossia.so`.
