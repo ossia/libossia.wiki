@@ -10,6 +10,69 @@
 
 # Documentation
 
+## Creating a device
+
+```QML
+import QtQuick 2.5
+import Ossia 1.0 as Ossia
+
+Item {
+    Ossia.OSCQueryDevice {
+        id: dev
+        name: "myDevice"
+    }
+
+    Rectangle {
+        Ossia.Node { name: "rect" } // /rect is a container
+        Ossia.Property on x { } // /rect/x is a float node
+        Ossia.Property on y { } // /rect/y is a float node
+    }
+
+    Ossia.Parameter {
+        node: "/my/absolute/node"
+    
+        min: -5
+        max: 26
+        value: 12
+        access: Ossia.Access.Get
+        bounding: Ossia.Bounding.Wrap
+        filterRepetitions: Ossia.Repetitions.Filtered
+        unit: "distance.cm"
+    
+        description: "length of the bamboozle"
+        tags: ["foo", "bar"]
+        priority: 36
+        refreshRate: 50
+        stepSize: 20
+        defaultValue: 7
+        critical: true
+        hidden: true
+        muted: true
+
+        onValueChanged: console.log(value)
+    }
+
+    Item {
+        Ossia.Node { name: "foo" } // /foo
+        Ossia.Signal {
+            node: "buzz" // Relative to closest parent; here /foo/buzz
+            onTriggered: console.log('bang')
+        }
+    }
+
+    Column { 
+        Ossia.Node { name: "array" }
+        Repeater {
+            model: Ossia.Instances { name: "child"; count: 10 }
+            Rectangle { 
+                Ossia.Node { name: "child." + index }
+                Ossia.Property on color { } // /array/child.3/color for instance
+            }
+        }
+    } 
+}
+```
+
 ## Logging
 
 Example: 
