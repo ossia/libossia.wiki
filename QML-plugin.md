@@ -14,7 +14,7 @@
 
 Example: 
 
-```
+```QML
 import QtQuick 2.5
 import Ossia 1.0 as Ossia
 
