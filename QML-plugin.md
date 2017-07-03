@@ -17,6 +17,7 @@ import QtQuick 2.5
 import Ossia 1.0 as Ossia
 
 Item {
+    id: root
     Ossia.OSCQueryDevice {
         id: dev
         name: "myDevice"
@@ -70,6 +71,8 @@ Item {
             }
         }
     } 
+
+    Component.onCompleted: dev.recreate(root)
 }
 ```
 
