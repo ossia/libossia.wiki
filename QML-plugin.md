@@ -98,13 +98,16 @@ Item {
 
         // Allows redirection of Qt / JS messages going through 
         // console.log / qDebug into websockets.
-        Ossia.Logger.logQtMessage = true;
+        Ossia.Logger.logQtMessages = true;
+
+        Ossia.Logger.startHeartbeat({});
 
         // Manual logging:
-        Ossia.Logger.trace("problem: " + 123);
+        // Ossia.Logger.trace("problem: " + 123);
         Ossia.Logger.info("problem: " + 123);
-        Ossia.Logger.debug("problem: " + 123);
+        // Ossia.Logger.debug("problem: " + 123);
         Ossia.Logger.warning("problem: " + 123);
-        Ossia.Logger.critical("problem: " + 123);
+        Ossia.Logger.error("problem: " + 123);
+        // Ossia.Logger.critical("problem: " + 123);
     }
 }
