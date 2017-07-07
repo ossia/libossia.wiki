@@ -108,8 +108,18 @@ To compile, run:
 
 ### Building the Max implementation on MacOS:
 
-Install Max's SDK, then run the following commands from the terminal:
+Install [Max's SDK](https://cycling74.com/downloads/sdk), then run the following commands from the terminal:
 
     git clone --recursive https://github.com/OSSIA/libossia
+    mkdir build-max 
+    cd build-max
+    cmake ../libossia -DOSSIA_MAX=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0 -DOSSIA_CI=1 -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0
+    make -j8
 
-    mkdir build-max && cmake ~/dossier/libossia -DOSSIA_MAX=1 && make -j8
+Then you should find a `ossia-max.mxo` under `build-max/OSSIA/ossia-max` folder. You can copy or symlink it to `~/Documents/Max 7/Package/ossia/extensions` to load `ossia` at Max startup :
+
+    mkdir -p ~/Documents/Max\ 7/Packages/ossia/extensions
+    cd OSSIA/ossia-max
+    ln -s  ossia-max.mxo ~/Documents/Max\ 7/Packages/ossia/extensions/
+
+
