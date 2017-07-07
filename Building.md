@@ -105,3 +105,11 @@ To compile, run:
 
     make -j8
     )
+
+### Building the Max implementation on MacOS:
+
+Install Max's SDK, then run the following commands from the terminal:
+
+    git clone --recursive https://github.com/OSSIA/libossia
+
+    mkdir build-max && cmake ~/dossier/libossia -DOSSIA_MAX=1 && make -j8
