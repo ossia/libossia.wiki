@@ -118,8 +118,8 @@ Install [Max's SDK](https://cycling74.com/downloads/sdk), place it into Max's pa
 
 Then you should find a `ossia-max.mxo` under `build-max/OSSIA/ossia-max` folder. You can copy or symlink it to `~/Documents/Max 7/Package/ossia/extensions` to load `ossia` at Max startup :
 
-    mkdir -p ~/Documents/Max\ 7/Packages/ossia/extensions
+    mkdir -p $HOME/Documents/Max\ 7/Packages/ossia/extensions
     cd OSSIA/ossia-max
-    ln -s  ossia-max.mxo ~/Documents/Max\ 7/Packages/ossia/extensions/
+    ln -s  ossia-max.mxo $HOME/Documents/Max\ 7/Packages/ossia/extensions/
 
 
