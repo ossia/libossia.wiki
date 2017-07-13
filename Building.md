@@ -108,6 +108,7 @@ To compile, run:
 
 ### Building the Max implementation on MacOS:
 
+Assuming that you have followed the very first steps on the top of this page.
 Install [Max's SDK](https://cycling74.com/downloads/sdk), place it into Max's package folder, then run the following commands from the terminal:
 
     git clone --recursive https://github.com/OSSIA/libossia
