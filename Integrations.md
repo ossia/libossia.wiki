@@ -2,7 +2,7 @@
 
 This page lists the feature supported for each frontend
 
-| libossia  | C | C++98 | PureData | Max | QML | Python | SuperCollider | OpenFrameworks |
+| libossia  | C | C++98 | pd | Max | QML | Python | SC | ofx |
 | --------- | ------- | --------- | -------- | --------- | --------- | ------------ | ------------------- | -- |
 | Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
