@@ -7,7 +7,7 @@ This page lists the feature supported for each frontend
 | Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
 | Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
 | Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
-| Address callbacks | ✔ | ✔ | ― | ― | ✔ | ✔ | ❓ | ✔ | ✔ | ❌ |
+| Address callbacks | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ✔ | ✔ | ❌ |
 | Device callbacks | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
 | Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
@@ -33,6 +33,14 @@ Ability to connect to an existing device and exchange messages with it
 ### Address properties
 
 Being able to get & set various properties on addresses : domain, accesss mode, description, etc.
+
+### Address callbacks
+
+Being able to do something in reaction to a value being received through the network
+
+### Device callbacks
+
+Being able to do something in reaction to a node being created, removed, etc
 
 ### Logging 
 
