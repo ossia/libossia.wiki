@@ -2,21 +2,21 @@
 
 This page lists the feature supported for each frontend
 
-| libossia  | C | C++98 | pd | Max | QML | Python | SC | ofx |
-| --------- | ------- | --------- | -------- | --------- | --------- | ------------ | ------------------- | -- |
-| Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
-| Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ |
-| Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ |
-| Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ |
-| MIDI | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
-| OSC | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
-| OSCQuery | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| OSCQuery instances | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Minuit | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
-| Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Pattern matching | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| libossia  | C | C++98 | pd | Max | QML | Python | SC | ofx | Unity | Java |
+| - | - | - | - | - | - | - | - | - | - | - |
+| Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
+| Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
+| Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
+| Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
+| Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
+| Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
+| MIDI | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
+| OSC | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
+| OSCQuery | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ | ❌ |
+| OSCQuery instances | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Minuit | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ✔ | ❌ |
+| Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Pattern matching | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ## Description of the features
 
