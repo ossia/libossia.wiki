@@ -10,11 +10,11 @@ This page lists the feature supported for each frontend
 | Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ |
 | Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ |
 | Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ |
-| MIDI | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
-| OSC | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
+| MIDI | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
+| OSC | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
 | OSCQuery | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 | OSCQuery instances | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Minuit | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
+| Minuit | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
 | Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Pattern matching | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
