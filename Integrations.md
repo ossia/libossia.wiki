@@ -14,7 +14,7 @@ This page lists the feature supported for each frontend
 | Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
 | MIDI | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
 | OSC | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
-| OSCQuery | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ | ❌ |
+| OSCQuery | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
 | OSCQuery instances | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Minuit | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ✔ | ❌ |
 | Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
