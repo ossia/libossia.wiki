@@ -5,11 +5,57 @@ This page lists the feature supported for each frontend
 | libossia  | ossia-c | ossia-cpp | ossia-pd | ossia-max | ossia-qml | ossia-python | ossia-supercollider |
 | --------- | ------- | --------- | -------- | --------- | --------- | ------------ | ------------------- |
 | Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ |
 | Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Logging | ✔ | ✘ | ✘ | ✘ | ✔  | ✘ | ✘ |
-| Presets | ✔ | ✘  | ✘ | ✘ | ✔  | ✘ | ✘ |
-| MIDI | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ |
+| Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ |
+| Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ |
+| MIDI | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ |
+| OSC | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ |
 | OSCQuery | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Raw OSC | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Minuit | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| OSCQuery instances | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Minuit | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ |
+| Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Pattern matching | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+
+## Description of the features
+
+### Local device
+
+Ability to create a local device for the application.
+
+### Remote device
+
+Ability to connect to an existing device and exchange messages with it
+
+### Address properties
+
+Being able to get & set various properties on addresses : domain, accesss mode, description, etc.
+
+### Logging 
+
+Being able to use the libossia logging facilities
+
+### Preset
+
+Being able to load & save preset files
+
+### Preset instances
+
+Being able to create new objects in reaction to the loading of a preset
+
+### MIDI, OSC, OSCQuery
+
+Being able to create the relevant protocol
+
+### OSCQuery instances
+
+Being able to create and remove objects in reaction to OSCQuery messages
+
+### Raw messages
+
+Being able to send messages without the node actually existing in the tree, e.g. like a "basic" OSC library
+
+### Pattern matching
+
+Being able to send and receive messages according to OSC pattern matching addresses 
