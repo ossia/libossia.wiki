@@ -2,21 +2,21 @@
 
 This page lists the feature supported for each frontend
 
-| libossia  | ossia-c | ossia-cpp | ossia-pd | ossia-max | ossia-qml | ossia-python | ossia-supercollider |
-| --------- | ------- | --------- | -------- | --------- | --------- | ------------ | ------------------- |
-| Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ |
-| Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ |
-| Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ |
-| Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ |
-| MIDI | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ |
-| OSC | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ |
-| OSCQuery | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| OSCQuery instances | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Minuit | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ |
-| Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Pattern matching | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| libossia  | C | C++98 | PureData | Max | QML | Python | SuperCollider | OpenFrameworks |
+| --------- | ------- | --------- | -------- | --------- | --------- | ------------ | ------------------- | -- |
+| Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
+| Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ |
+| Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ |
+| Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ |
+| MIDI | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
+| OSC | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
+| OSCQuery | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| OSCQuery instances | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Minuit | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ |
+| Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Pattern matching | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 
 ## Description of the features
 
