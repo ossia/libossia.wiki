@@ -81,14 +81,15 @@ Being able to send and receive messages according to OSC pattern matching addres
 | Ubuntu    | ✔ | ✔ | ✔ | ✔ | __N/A__ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ |
 | Raspberry | ❌ | ❌ | ❌ | ❌ | __N/A__ | ❌ | ❌ | ❌ | ❌ | __N/A__ | ❌ |
 | Android   | ❌ | ❌ | ❌ | ❌ | __N/A__ | __N/A__ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| iOS       | ❌ | ❌ | ❌ | ❌ | __N/A__ | __N/A__ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| WASM      | ❌ | ❌ | ❌ | ❌ | __N/A__ | __N/A__ | __N/A__ | __N/A__ | __N/A__ | __N/A__ | ❌ |
+| iOS       | ❌ | ❌ | ❌ | ❌ | __N/A__ | __N/A__ | ❌ | ❌ | ❌ | ❌ | __N/A__ |
+| WASM      | ❌ | ❌ | ❌ | __N/A__ | __N/A__ | __N/A__ | __N/A__ | __N/A__ | __N/A__ | __N/A__ | __N/A__ |
 
 ## Metadatas
 
 | Feature | libossia | [C](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-c) | [C++98](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-cpp) | [Pd](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-pd) | [Max](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-max) | [QML](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-qt) | [Python](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-python) | SC | [ofx](https://github.com/OSSIA/ofxOSSIA) | [Unity](https://github.com/jcelerier/ossia-unity3d) | [Java](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-java) |
 | - | - | - | - | - | - | - | - | - | - | - | - | 
-| Examples | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Documentation | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Code documentation | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Build procedure | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Examples | ✔ | ✔ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Documentation | ❌ | ❌ | ❌ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Code documentation | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Tests | ✔ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Build procedure | ✔ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
