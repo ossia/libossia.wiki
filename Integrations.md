@@ -7,6 +7,7 @@ This page lists the features from libossia supported for each frontend.
 | Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
 | Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
 | Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
+| Extended properties | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Address callbacks | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ✔ | ✔ | ❌ |
 | Device callbacks | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
@@ -33,6 +34,10 @@ Ability to connect to an existing device and exchange messages with it
 ### Address properties
 
 Being able to get & set various properties on addresses : domain, accesss mode, description, etc.
+
+### Extended properties
+
+Being able to get & set less common properties: critical, hidden, etc
 
 ### Address callbacks
 
