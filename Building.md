@@ -2,7 +2,9 @@ Welcome to the libossia wiki!
 
 ### Building libossia and tests on macOS with QtCreator ###
 
-* First, ensure that you have the latest Xcode installed and up-to-date.
+* First, if you have OS X 10.12, ensure that you have the latest Xcode 8 installed and up-to-date.
+If you're not on 10.12 for some reasons, you can still build libossia yourself but you need to use GCC.
+You can install is from brew (`brew install gcc`) and then configure build to use it instead of Apple Clang.
 * Install [Homebrew](https://brew.sh)
 * In a terminal, run : 
 ```
@@ -23,6 +25,8 @@ To enable the tests and examples, once the project is open:
 * Go to the `Projects` pane on the left bar
 * In the list of Settings - Values, check `OSSIA_TESTING` and `OSSIA_EXAMPLES`
 * Press "Apply Configuration Changes"
+
+If you are not on OS X 10.12, change `CMAKE_C_COMPILER` settings to `gcc` and `CMAKE_CXX_COMPILER` to `g++` in project settings and then "Apply Configuration Changes".
 
 ### Building libossia & tests on MS Windows with Visual Studio ###
 * First, ensure that you have the latest Visual Studio installed and up-to-date.
