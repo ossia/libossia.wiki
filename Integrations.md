@@ -2,6 +2,7 @@
 
 This page lists the features from libossia supported for each frontend. 
 
+
 | libossia  | [C](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-c) | [C++98](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-cpp) | [Pd](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-pd) | [Max](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-max) | [QML](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-qt) | [Python](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-python) | SC | [ofx](https://github.com/OSSIA/ofxOSSIA) | [Unity](https://github.com/jcelerier/ossia-unity3d) | [Java](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-java) |
 | - | - | - | - | - | - | - | - | - | - | - |
 | Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
@@ -9,17 +10,18 @@ This page lists the features from libossia supported for each frontend.
 | Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
 | Extended properties | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Address callbacks | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ✔ | ✔ | ❌ |
-| Device callbacks | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
+| Device callbacks | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
+| Logging | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
 | Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
 | Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
 | MIDI | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
-| OSC | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
+| OSC | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ✔ | ❌ |
 | OSCQuery | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
 | OSCQuery instances | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Minuit | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ✔ | ❌ |
 | Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Pattern matching | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Pattern matching | ✔ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
+| Brace expansion | ✔ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
 
 ## Description of the features
 
@@ -74,6 +76,10 @@ Being able to send messages without the node actually existing in the tree, e.g.
 ### Pattern matching
 
 Being able to send and receive messages according to OSC pattern matching addresses 
+
+### Brace expansion
+
+Being able to create address according to brace expansion patterns
 
 ## Binaries
 
