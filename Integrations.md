@@ -103,8 +103,8 @@ Being able to create address according to brace expansion patterns
 
 | Feature | libossia | [C](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-c) | [C++98](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-cpp) | [Pd](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-pd) | [Max](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-max) | [QML](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-qt) | [Python](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-python) | SC | [ofx](https://github.com/OSSIA/ofxOSSIA) | [Unity](https://github.com/jcelerier/ossia-unity3d) | [Java](https://github.com/OSSIA/libossia/tree/master/OSSIA/ossia-java) |
 | - | - | - | - | - | - | - | - | - | - | - | - | 
-| Examples | ✔ | ✔ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Documentation | ❌ | ❌ | ❌ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Code documentation | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Examples | ✔ | ✔ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
+| Documentation | ✔ | ✔ | ❌ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
+| Code documentation | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Tests | ✔ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Build procedure | ✔ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
