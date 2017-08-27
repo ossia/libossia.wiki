@@ -8,10 +8,10 @@ This page lists the features from libossia supported for each frontend.
 | Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
 | Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
 | Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
-| Extended properties | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Extended properties | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Address callbacks | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ✔ | ✔ | ❌ |
 | Device callbacks | ✔ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
-| Logging | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
+| Logging | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
 | Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
 | Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
 | MIDI | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
@@ -20,6 +20,7 @@ This page lists the features from libossia supported for each frontend.
 | OSCQuery instances | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Minuit | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ✔ | ❌ |
 | Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Bundles | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Pattern matching | ✔ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
 | Brace expansion | ✔ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
 
@@ -68,6 +69,10 @@ Being able to create the relevant protocol
 ### OSCQuery instances
 
 Being able to create and remove objects in reaction to OSCQuery messages
+
+### Bundle
+
+Sending messages as bundles
 
 ### Raw messages
 
