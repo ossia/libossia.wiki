@@ -118,7 +118,7 @@ Install [Max's SDK](https://cycling74.com/downloads/sdk), place it into Max's pa
     git clone --recursive https://github.com/OSSIA/libossia
     mkdir build-max 
     cd build-max
-    cmake ../libossia -DOSSIA_MAX=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0 -DOSSIA_CI=1 -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0
+    cmake ../libossia -DOSSIA_MAX=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0 -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0
     make -j8
 
 Then you should find a `ossia-max.mxo` under `build-max/OSSIA/ossia-max` folder. You can copy or symlink it to `~/Documents/Max 7/Package/ossia/extensions` to load `ossia` at Max startup :
@@ -127,4 +127,36 @@ Then you should find a `ossia-max.mxo` under `build-max/OSSIA/ossia-max` folder.
     cd OSSIA/ossia-max
     ln -s  ossia-max.mxo $HOME/Documents/Max\ 7/Packages/ossia/extensions/
 
+### Building ossia-pd:
+
+#### Installing dependencies
+
+- On OS X
+You have to follow [the very first steps](https://github.com/OSSIA/libossia/wiki/Building#building-libossia-and-tests-on-macos-with-qtcreator) on the top of this page.
+
+- On Ubuntu:
+
+    sudo wget -nv https://github.com/OSSIA/iscore-sdk/releases/download/sdk7/boost.tar.bz2 -O /opt/boost.tar.bz2 &
+
+    wget -nv https://cmake.org/files/v3.9/cmake-3.9.0-Linux-x86_64.tar.gz -O cmake-linux.tgz &
+
+    echo 'deb http://apt.llvm.org/trusty/ llvm-toolchain-trusty-4.0 main' | sudo tee /etc/apt/sources.list.d/llvm.list
+    sudo apt-key adv --recv-keys --keyserver keyserver.ubuntu.com 1397BC53640DB551
+    sudo add-apt-repository --yes ppa:ubuntu-toolchain-r/test
+    sudo add-apt-repository --yes ppa:beineri/opt-qt591-trusty
+    sudo apt-get update -qq
+    sudo apt-get install -qq --yes --force-yes g++-7 binutils ninja-build gcovr lcov qt59-meta-minimal libasound2-dev clang-4.0 lld-4.0
+    
+
+Run the following commands from the terminal:
+
+    git clone --recursive https://github.com/OSSIA/libossia
+    mkdir build-pd
+    cd build-pd
+    cmake ../libossia -DOSSIA_PD=1 -DOSSIA_MAX=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0  -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0
+    make -j8
+    make install
+
+Then you should find a package under `$HOME/pd-externals/ossia` folder.
+Then open pd and add `ossia` to the libraries to load on startup and restart Pd.
 
