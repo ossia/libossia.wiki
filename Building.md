@@ -153,7 +153,7 @@ Run the following commands from the terminal:
     git clone --recursive https://github.com/OSSIA/libossia
     mkdir build-pd
     cd build-pd
-    cmake ../libossia -DOSSIA_PD=1 -DOSSIA_MAX=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0  -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0 -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$PWD/../boost -DCMAKE_CXX_COMPILER=gcc-7 -GNinja
+    cmake ../libossia -DOSSIA_PD=1 -DOSSIA_MAX=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0  -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0 -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$PWD/../boost -DCMAKE_C_COMPILER=gcc-7 -DCMAKE_CXX_COMPILER=g++-7 -GNinja
     ninja
     ninja install
 
