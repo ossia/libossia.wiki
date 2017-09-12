@@ -12,7 +12,7 @@ This page lists the features from libossia supported for each frontend.
 | Address callbacks | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ✔ | ✔ | ❌ |
 | Device callbacks | ✔ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
 | Logging | ✔ | ❌ | ❌ | ✔ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
-| Presets | ✔ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
+| Presets | ✔ | ❌ | ✔ | ✔ | ✔  | ❌ | ❓ | ❌ | ✔ | ❌ |
 | Preset instances | ❌ | ❌ | ❌ | ❌ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
 | MIDI | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
 | OSC | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ✔ | ❌ |
