@@ -21,8 +21,8 @@ This page lists the features from libossia supported for each frontend.
 | Minuit | ✔ | ❌ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ✔ | ❌ |
 | Raw messages | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Bundles | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
-| Pattern matching | ✔ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
-| Brace expansion | ✔ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
+| Pattern matching | ✔ | ❌ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
+| Brace expansion | ✔ | ❌ | ✔ | ✔ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
 
 ## Description of the features
 
