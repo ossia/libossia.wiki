@@ -8,7 +8,7 @@ This page lists the features from libossia supported for each frontend.
 | Local device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
 | Remote device | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ❓ | ❌ | ❌ |
 | Address properties | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❌ |
-| Extended properties | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Extended properties | ✔ | ❌ | ❌ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | Address callbacks | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ❓ | ✔ | ✔ | ❌ |
 | Device callbacks | ✔ | ❌ | ✔ | ❌ | ❌ | ❌ | ❌ | ❌ | ✔ | ❌ |
 | Logging | ✔ | ❌ | ❌ | ✔ | ✔  | ❌ | ❓ | ❌ | ❌ | ❌ |
