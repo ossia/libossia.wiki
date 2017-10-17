@@ -170,3 +170,10 @@ Then open pd and add `ossia` to the libraries to load on startup and restart Pd.
 ````cmake .. -DOSSIA_PYTHON=1 -DOSSIA_STATIC=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX=ossia-install -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib -DPYTHON_EXECUTABLE=/usr/local/bin/python2  -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7````    
 - Python 3.6    
 ````cmake .. -DOSSIA_PYTHON=1 -DOSSIA_STATIC=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX=ossia-install -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython3.6.dylib -DPYTHON_EXECUTABLE=/usr/local/bin/python3  -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python3.6````    
+
+- Python 2.7 & 3.6
+````
+make -j 4
+````    
+
+It will create a wheel in `/your/build/folder/OSSIA/ossia-python/dist`
