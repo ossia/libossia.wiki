@@ -12,9 +12,9 @@ brew update
 brew install wget cmake boost qt5
 ```
 
-* Clone the https://github.com/OSSIA/libossia repository with all its submodules : 
+* Clone the https://github.com/OSSIA/libossia repository, the needed submodules will be cloned by CMake when configuring: 
 ```
-git clone --recursive https://github.com/OSSIA/libossia
+git clone https://github.com/OSSIA/libossia
 ```
 
 Then in QtCreator, open `libossia/CMakeLists.txt`.
@@ -33,9 +33,9 @@ If you are not on OS X 10.12, change `CMAKE_C_COMPILER` settings to `gcc` and `C
 * Install [CMake](https://cmake.org/download/) or update it if you have not already. Be sure to add it to PATH when the installer asks for it.
 * Download the latest [Boost](http://www.boost.org/). Choose `.zip` or `.7z` extension. Extract it somewhere.
 * (Optional, required for tests) Download [Qt](https://www.qt.io/download-open-source/) and install it. 
-* Clone the repository with your favorite Git client, and ensure that all the submodules are cloned. The command line version is : 
+* Clone the repository with your favorite Git client, the needed submodules will be cloned by CMake when configuring. The command line version is : 
 ```
-    git clone --recursive https://github.com/OSSIA/libossia
+    git clone https://github.com/OSSIA/libossia
 ```
 * Run a Visual Studio command prompt (for instance `VS2015 x86 Native Tools`).
 * Find and save where the various libraries you installed are. For instance: 
@@ -68,7 +68,7 @@ In the docker image :
     export PATH=/opt/gcc-6/bin:/opt/cmake/bin:$PATH
     export LD_LIBRARY_PATH=/opt/gcc-6/lib
     
-    git clone --recursive https://github.com/OSSIA/libossia
+    git clone https://github.com/OSSIA/libossia
     
     (
       mkdir -p build; cd build
@@ -113,15 +113,16 @@ To compile, run:
 ### Building the Max implementation on MacOS:
 
 Assuming that you have followed [the very first steps](https://github.com/OSSIA/libossia/wiki/Building#building-libossia-and-tests-on-macos-with-qtcreator) on the top of this page.
-Install [Max's SDK](https://cycling74.com/downloads/sdk), place it into Max's package folder, then run the following commands from the terminal:
+[Max's SDK](https://cycling74.com/downloads/sdk) will be downloaded by CMake at configure time, but if you want another version, place it into Max's package folder, then run the following commands from the terminal:
 
-    git clone --recursive https://github.com/OSSIA/libossia
+    git clone https://github.com/OSSIA/libossia
     mkdir build-max 
     cd build-max
     cmake ../libossia -DOSSIA_MAX=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0 -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0
     make -j8
+    make install -j8
 
-Then you should find a `ossia-max.mxo` under `build-max/OSSIA/ossia-max` folder. You can copy or symlink it to `~/Documents/Max 7/Package/ossia/extensions` to load `ossia` at Max startup :
+Then you should find the ossia-max under `build-max/ossia-install/ossia-max-package` folder. You can copy or symlink it to `~/Documents/Max 7/Package/` to load `ossia` at Max startup :
 
     mkdir -p $HOME/Documents/Max\ 7/Packages/ossia/extensions
     cd OSSIA/ossia-max
@@ -150,7 +151,7 @@ You have to follow [the very first steps](https://github.com/OSSIA/libossia/wiki
 
 Run the following commands from the terminal:
 
-    git clone --recursive https://github.com/OSSIA/libossia
+    git clone https://github.com/OSSIA/libossia
     mkdir build-pd
     cd build-pd
     cmake ../libossia -DOSSIA_PD=1 -DOSSIA_MAX=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0  -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0 -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$PWD/../boost -DCMAKE_C_COMPILER=gcc-7 -DCMAKE_CXX_COMPILER=g++-7 -GNinja
