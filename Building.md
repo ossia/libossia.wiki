@@ -9,7 +9,7 @@ You can install is from brew (`brew install gcc`) and then configure build to us
 * In a terminal, run : 
 ```
 brew update
-brew install wget cmake boost qt5
+brew install wget cmake qt5
 ```
 
 * Clone the https://github.com/OSSIA/libossia repository, the needed submodules will be cloned by CMake when configuring: 
@@ -31,7 +31,6 @@ If you are not on OS X 10.12, change `CMAKE_C_COMPILER` settings to `gcc` and `C
 ### Building libossia & tests on MS Windows with Visual Studio ###
 * First, ensure that you have the latest Visual Studio installed and up-to-date.
 * Install [CMake](https://cmake.org/download/) or update it if you have not already. Be sure to add it to PATH when the installer asks for it.
-* Download the latest [Boost](http://www.boost.org/). Choose `.zip` or `.7z` extension. Extract it somewhere.
 * (Optional, required for tests) Download [Qt](https://www.qt.io/download-open-source/) and install it. 
 * Clone the repository with your favorite Git client, the needed submodules will be cloned by CMake when configuring. The command line version is : 
 ```
@@ -40,13 +39,12 @@ If you are not on OS X 10.12, change `CMAKE_C_COMPILER` settings to `gcc` and `C
 * Run a Visual Studio command prompt (for instance `VS2015 x86 Native Tools`).
 * Find and save where the various libraries you installed are. For instance: 
 ```
-   set BOOST_ROOT=c:\boost_1_62 # Should contain "boost", "doc", "libs"...
    set QTDIR=c:\Qt\5.7\msvc2015 # Should contain "bin", "doc", "include"...
    set LIBOSSIA_DIR=c:\Users\Myself\GitHub\libossia # Where libossia was cloned.
 ```
 * Create a build folder, and inside, run : 
 ```
-   cmake -DOSSIA_EXAMPLES=1 -DOSSIA_TESTING=1 -DBOOST_ROOT="%BOOST_ROOT%" -DCMAKE_PREFIX_PATH="%QTDIR%/lib/cmake/Qt5" "%LIBOSSIA_DIR%"
+   cmake -DOSSIA_EXAMPLES=1 -DOSSIA_TESTING=1 -DCMAKE_PREFIX_PATH="%QTDIR%/lib/cmake/Qt5" "%LIBOSSIA_DIR%"
 ```
 Now CMake should have generated a Visual Studio solution (`.sln`) in this folder, that you can use for compiling and running.
 
@@ -75,7 +73,6 @@ In the docker image :
       cmake ../libossia \
           -DCMAKE_C_COMPILER=/opt/gcc-6/bin/gcc \
           -DCMAKE_CXX_COMPILER=/opt/gcc-6/bin/g++ \
-          -DBOOST_ROOT=/opt/boost_1_62_0 \
           -DCMAKE_SHARED_LINKER_FLAGS="-static-libstdc++" \
           -DOSSIA_STATIC=1
       make -j8
@@ -137,12 +134,7 @@ You have to follow [the very first steps](https://github.com/OSSIA/libossia/wiki
 
 - On Ubuntu:
 
-```
-    wget https://github.com/OSSIA/iscore-sdk/releases/download/sdk7/boost.tar.bz2
-    tar -xf boost.tar.bz2
-    mv boost_* boost
-
-    echo 'deb http://apt.llvm.org/trusty/ llvm-toolchain-trusty-4.0 main' | sudo tee /etc/apt/sources.list.d/llvm.list
+```echo 'deb http://apt.llvm.org/trusty/ llvm-toolchain-trusty-4.0 main' | sudo tee /etc/apt/sources.list.d/llvm.list
     sudo apt-key adv --recv-keys --keyserver keyserver.ubuntu.com 1397BC53640DB551
     sudo add-apt-repository --yes ppa:ubuntu-toolchain-r/test
     sudo apt-get update
@@ -154,7 +146,7 @@ Run the following commands from the terminal:
     git clone https://github.com/OSSIA/libossia
     mkdir build-pd
     cd build-pd
-    cmake ../libossia -DOSSIA_PD=1 -DOSSIA_MAX=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0  -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0 -DCMAKE_BUILD_TYPE=Release -DBOOST_ROOT=$PWD/../boost -DCMAKE_C_COMPILER=gcc-7 -DCMAKE_CXX_COMPILER=g++-7 -GNinja
+    cmake ../libossia -DOSSIA_PD=1 -DOSSIA_MAX=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0  -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0 -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc-7 -DCMAKE_CXX_COMPILER=g++-7 -GNinja
     ninja
     ninja install
 
