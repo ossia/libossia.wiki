@@ -123,6 +123,7 @@ brew update
 brew install wget cmake
 ```
 You can then clone the libossia repository:
+
     git clone https://github.com/OSSIA/libossia
 
 
