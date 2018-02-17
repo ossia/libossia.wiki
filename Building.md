@@ -6,13 +6,14 @@ Welcome to the libossia wiki!
 If you're not on 10.12 for some reasons, you can still build libossia yourself but you need to use GCC.
 You can install it from brew (`brew install gcc`) and then configure build to use it instead of Apple Clang.
 * Install [Homebrew](https://brew.sh)
-* In a terminal, run : 
+* In a terminal, run the following.
+
+_Note that if you're only interressed in ossia-pd, ossia-max or ossia-python, then you don't need Qt5. Just remove it from the `brew install` command line._
+
 ```
 brew update
 brew install wget cmake qt5
 ```
-
-If you're only interressed in ossia-pd, ossia-max or ossia-python, then you don't need Qt5, just remove it from the `brew install` command line.
 
 * Clone the https://github.com/OSSIA/libossia repository, the needed submodules will be cloned by CMake when configuring: 
 ```
