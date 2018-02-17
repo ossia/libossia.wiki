@@ -110,22 +110,43 @@ To compile, run:
     )
 
 ### Building the Max implementation on MacOS:
+#### Setup
+Max implementation of libossia on MacOS can be built following these steps. (Note that this assumes you want the Max implementation only. If you are interested in other implementations, please follow the steps at the top of this page.)
 
-Assuming that you have followed [the very first steps](https://github.com/OSSIA/libossia/wiki/Building#building-libossia-and-tests-on-macos-with-qtcreator) on the top of this page.
-[Max's SDK](https://cycling74.com/downloads/sdk) will be downloaded by CMake at configure time, but if you want another version, place it into Max's package folder, then run the following commands from the terminal:
-
+* First, if you have OS X 10.12, ensure that you have the latest Xcode 8 installed and up-to-date.
+If you're not on 10.12 for some reasons, you can still build libossia yourself but you need to use GCC.
+You can install it from brew (`brew install gcc`) and then configure build to use it instead of Apple Clang.
+* Install [Homebrew](https://brew.sh)
+* In a terminal, run : 
+```
+brew update
+brew install wget cmake
+```
+You can then clone the libossia repository:
     git clone https://github.com/OSSIA/libossia
+
+
+#### Optional Max SDK setup
+
+[Max's SDK](https://cycling74.com/downloads/sdk) will be downloaded by CMake at configure time. If you want another version, place it into Max's package folder
+
+#### Building libossia for Max
+
+Then run the following commands from the terminal:
+```
     mkdir build-max 
     cd build-max
     cmake ../libossia -DOSSIA_MAX=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0 -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0
     make -j8
     make install -j8
+```
 
 Then you should find the ossia-max under `build-max/ossia-install/ossia-max-package` folder. You can copy or symlink it to `~/Documents/Max 7/Package/` to load `ossia` at Max startup :
 
     mkdir -p $HOME/Documents/Max\ 7/Packages/ossia/extensions
     cd OSSIA/ossia-max
     ln -s  ossia-max.mxo $HOME/Documents/Max\ 7/Packages/ossia/extensions/
+
 
 ### Building ossia-pd:
 
