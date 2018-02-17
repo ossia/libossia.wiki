@@ -12,6 +12,8 @@ brew update
 brew install wget cmake qt5
 ```
 
+If you're only interressed in ossia-pd, ossia-max or ossia-python, then you don't need Qt5, just remove it from the `brew install` command line.
+
 * Clone the https://github.com/OSSIA/libossia repository, the needed submodules will be cloned by CMake when configuring: 
 ```
 git clone https://github.com/OSSIA/libossia
