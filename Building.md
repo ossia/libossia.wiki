@@ -4,7 +4,7 @@ Welcome to the libossia wiki!
 
 * First, if you have OS X 10.12, ensure that you have the latest Xcode 8 installed and up-to-date.
 If you're not on 10.12 for some reasons, you can still build libossia yourself but you need to use GCC.
-You can install is from brew (`brew install gcc`) and then configure build to use it instead of Apple Clang.
+You can install it from brew (`brew install gcc`) and then configure build to use it instead of Apple Clang.
 * Install [Homebrew](https://brew.sh)
 * In a terminal, run : 
 ```
