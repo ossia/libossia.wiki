@@ -1,5 +1,15 @@
 Welcome to the libossia wiki!
 
+### Table of content
+
+- [Build libossia & tests on MacOS](https://github.com/OSSIA/libossia/wiki/Building#building-libossia-and-tests-on-macos-with-qtcreator)
+- [Build libossia & tests on Windows](https://github.com/OSSIA/libossia/wiki/Building#building-libossia--tests-on-ms-windows-with-visual-studio)
+- [Build puredata implementation on Raspberry](https://github.com/OSSIA/libossia/wiki/Building#building-the-puredata-external-for-raspberry-pi-23-)
+- [Build from Android](https://github.com/OSSIA/libossia/wiki/Building#building-from-android)
+- [Build Max implementation on macOS](https://github.com/OSSIA/libossia/wiki/Building#building-the-max-implementation-on-macos)
+- [Build puratedata implementation](https://github.com/OSSIA/libossia/wiki/Building#building-ossia-pd)
+- [Build Python implementation](https://github.com/OSSIA/libossia/wiki/Building#building-ossia-python)
+
 ### Building libossia and tests on macOS with QtCreator ###
 
 * First, if you have OS X 10.12, ensure that you have the latest Xcode 8 installed and up-to-date.
