@@ -2,7 +2,7 @@ Welcome to the libossia wiki!
 
 ### Table of content
 
-- [Build libossia & tests on MacOS](https://github.com/OSSIA/libossia/wiki/Building#building-libossia-and-tests-on-macos-with-qtcreator)
+- [Build libossia & tests on MacOS with QtCreator](https://github.com/OSSIA/libossia/wiki/Building#building-libossia-and-tests-on-macos-with-qtcreator)
 - [Build libossia & tests on Windows](https://github.com/OSSIA/libossia/wiki/Building#building-libossia--tests-on-ms-windows-with-visual-studio)
 - [Build puredata implementation on Raspberry](https://github.com/OSSIA/libossia/wiki/Building#building-the-puredata-external-for-raspberry-pi-23-)
 - [Build from Android](https://github.com/OSSIA/libossia/wiki/Building#building-from-android)
