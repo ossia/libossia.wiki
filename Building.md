@@ -153,6 +153,8 @@ Then run the following commands from the terminal:
     make install -j8
 ```
 
+If you want to distribute the build to other OS versions, add ```-DOSSIA_OSX_RETROCOMPATIBILITY=1``` to the options
+
 Then you should find the ossia-max under `build-max/ossia-install/ossia-max-package` folder. You can copy or symlink it to `~/Documents/Max 7/Package/` to load `ossia` at Max startup :
 
     mkdir -p $HOME/Documents/Max\ 7/Packages/ossia/extensions
