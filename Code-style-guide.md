@@ -6,6 +6,8 @@
 * Public member naming : `lowerCase`.
 * Private member naming : `m_lowerCase`.
 
+A Qt Creator code style XML file is available in the repository : https://raw.githubusercontent.com/OSSIA/libossia/v3/Documentation/qt-creator-codestyle.xml
+
 # General 
 
 * Use [modern C++ features](https://isocpp.org/get-started) where it makes sense and makes the code cleaner.
