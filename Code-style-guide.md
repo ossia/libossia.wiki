@@ -6,7 +6,8 @@
 * Public member naming : `lowerCase`.
 * Private member naming : `m_lowerCase`.
 
-A Qt Creator code style XML file is available in the repository : https://raw.githubusercontent.com/OSSIA/libossia/v3/Documentation/qt-creator-codestyle.xml
+* [A Qt Creator code style XML file is available in the repository](https://raw.githubusercontent.com/OSSIA/libossia/master/Documentation/qt-creator-codestyle.xml)
+* [clang-format is supported](https://github.com/OSSIA/libossia/blob/master/.clang-format)
 
 # General 
 
