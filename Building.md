@@ -65,6 +65,8 @@ Now CMake should have generated a Visual Studio solution (`.sln`) in this folder
 
 ### Building the PureData external for Raspberry Pi 2/3 : 
 
+#### The Docker way
+
 The Docker image is an ARM image. It means that the host must support executing ARM code.
 Thankfully, `qemu` allows just that.
 First install the `binfmt-support` package (name may vary across ARM distro). Then: 
@@ -97,6 +99,50 @@ In the host :
     
 For reference, [here is an ArchLinux set-up guide for ARM qemu + Docker](https://gist.github.com/Manu343726/ca0ceb224ea789415387).
     
+#### The cross-compilation way
+
+From a Linux environment it's quite easy to cross-compile for another processor architecture, giving that you have a ready-to-use sysroot.
+This is what we are giving to you.
+You can download and setup a cross-compiling toolchain with the following steps :
+
+```
+        wget -nv https://www.dropbox.com/s/lwchd3va49sd43p/gcc-8.2.0-rpi.tar.bz2
+        tar xf gcc-8.2.0-rpi.tar.bz2 
+        sudo mv cross-pi-gcc-8.2.0/ /opt/
+        sudo ln -s /opt/cross-pi-gcc-8.2.0 /opt/cross-pi-gcc
+
+        sudo ln -s /usr/include/arm-linux-gnueabihf/sys /usr/include/sys
+        sudo ln -s /usr/include/arm-linux-gnueabihf/bits /usr/include/bits
+        sudo ln -s /usr/include/arm-linux-gnueabihf/gnu /usr/include/gnu
+        sudo ln -s /usr/include/arm-linux-gnueabihf/asm /usr/include/asm
+        sudo ln -s /usr/lib/arm-linux-gnueabihf/crti.o /usr/lib/crti.o
+        sudo ln -s /usr/lib/arm-linux-gnueabihf/crt1.o /usr/lib/crt1.o
+        sudo ln -s /usr/lib/arm-linux-gnueabihf/crtn.o /usr/lib/crtn.o
+```
+
+Then add the compiler to your path and configure the project :
+
+```
+  export PATH=/opt/cross-pi-gcc/bin:${PATH}
+  export LD_LIBRARY_PATH=/opt/cross-pi-gcc/lib:${LD_LIBRARY_PATH}
+
+  mkdir build-libossia-pd-rpi # inside the libossia folder
+  cd build-libossia-pd-rpi
+  cmake -DCMAKE_TOOLCHAIN_FILE="$PWD/../CMake/toolchain/arm-linux-gnueabihf.cmake" \
+                   -DCMAKE_BUILD_TYPE=Release \
+                   -DCMAKE_INSTALL_PREFIX="$TRAVIS_BUILD_DIR" \
+                   -DOSSIA_CI=1 \
+                   -DOSSIA_PD_ONLY=1 \
+                   -DCMAKE_INSTALL_PREFIX="${PWD}/install"
+                   ..
+  cmake --build .
+  cmake --build . --target install
+```
+
+This example is for `ossia-pd` but you can change the option for the other implementations.
+Look at our continuous integration script for more example : https://github.com/OSSIA/libossia/tree/master/ci
+And feel free to get in touch with us on Gitter !
+
 ### Building from Android
 
 Requirements: 
@@ -148,7 +194,7 @@ Then run the following commands from the terminal:
 ```
     mkdir build-max 
     cd build-max
-    cmake ../libossia -DOSSIA_MAX=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0 -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0
+    cmake ../libossia -DOSSIA_MAX_ONLY=1 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install"
     make -j8
     make install -j8
 ```
@@ -183,10 +229,11 @@ Run the following commands from the terminal:
     git clone https://github.com/OSSIA/libossia
     mkdir build-pd
     cd build-pd
-    cmake ../libossia -DOSSIA_PD=1 -DOSSIA_MAX=0 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install" -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -DOSSIA_STATIC=1 -DOSSIA_QT=0 -DOSSIA_NO_QT=1 -DOSSIA_EXAMPLES=0  -DOSSIA_TESTING=0 -DOSSIA_PYTHON=0 -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc-7 -DCMAKE_CXX_COMPILER=g++-7 -GNinja
+    cmake ../libossia -DOSSIA_PD_ONLY=1 -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -GNinja
     ninja
     ninja install
 
+Depending on you platform you may need to specify another compiler with `-DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc-7 -DCMAKE_CXX_COMPILER=g++-7` options for example.
 Then you should find a package under `$HOME/pd-externals/ossia` folder.
 Then open pd and add `ossia` to the libraries to load on startup and restart Pd.
 
@@ -197,9 +244,9 @@ Then open pd and add `ossia` to the libraries to load on startup and restart Pd.
 **tested on a mac with python installed via homebrew**
 
 - Python 2.7    
-````cmake .. -DOSSIA_PYTHON=1 -DOSSIA_STATIC=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX=ossia-install -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib -DPYTHON_EXECUTABLE=/usr/local/bin/python2  -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7````    
+````cmake .. -DOSSIA_PYTHON_ONLY=1 -DCMAKE_INSTALL_PREFIX=${PWD}/ossia-install -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib -DPYTHON_EXECUTABLE=/usr/local/bin/python2  -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7````    
 - Python 3.6    
-````cmake .. -DOSSIA_PYTHON=1 -DOSSIA_STATIC=1 -DOSSIA_PD=0 -DCMAKE_INSTALL_PREFIX=ossia-install -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython3.6.dylib -DPYTHON_EXECUTABLE=/usr/local/bin/python3  -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python3.6````    
+````cmake .. -DOSSIA_PYTHON_ONLY=1 -DCMAKE_INSTALL_PREFIX=ossia-install -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython3.6.dylib -DPYTHON_EXECUTABLE=/usr/local/bin/python3  -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python3.6````    
 
 - Python 2.7 & 3.6
 ````
