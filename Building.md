@@ -1,4 +1,9 @@
-Welcome to the libossia wiki!
+Welcome to the build from source wiki!
+
+There several options to build libossia depending on your need.
+For example you can build only ossia-max if your are only interested in it.
+Or you can build all implementations add optional modules at once if you want.
+Each element in the following list should be independent from each other.
 
 ### Table of content
 
