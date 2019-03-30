@@ -29,7 +29,7 @@ brew install wget cmake
 
 * Clone the https://github.com/OSSIA/libossia repository, the needed submodules will be cloned by CMake when configuring: 
 ```
-git clone https://github.com/OSSIA/libossia
+git clone --recursive https://github.com/OSSIA/libossia
 ```
 
 Then in QtCreator, open `libossia/CMakeLists.txt`.
@@ -40,8 +40,6 @@ To enable the tests and examples, once the project is open:
 * Go to the `Projects` pane on the left bar
 * In the list of Settings - Values, check `OSSIA_TESTING` and `OSSIA_EXAMPLES`
 * Press "Apply Configuration Changes"
-
-If you are not on OS X 10.12, change `CMAKE_C_COMPILER` settings to `gcc` and `CMAKE_CXX_COMPILER` to `g++` in project settings and then "Apply Configuration Changes".
 
 ### Building libossia and tests on macOS on the command line ###
 
@@ -56,38 +54,39 @@ brew install wget cmake
 
 * Clone the https://github.com/OSSIA/libossia repository, the needed submodules will be cloned by CMake when configuring: 
 ```
-git clone https://github.com/OSSIA/libossia
+git clone --recursive https://github.com/OSSIA/libossia
 ```
 
 * Make a build folder 
 ```
 mkdir libossia-build
 cd libossia-build
-cmake ../libossia
+cmake ../libossia -DOSSIA_EXAMPLES=1 -DOSSIA_TESTING=1 
 make -j4 # or more depending on your number of CPU cores
 ```
 
 ### Building libossia & tests on MS Windows with Visual Studio ###
-* First, ensure that you have the latest Visual Studio installed and up-to-date.
-* Install [CMake](https://cmake.org/download/) or update it if you have not already. Be sure to add it to PATH when the installer asks for it.
-* (Optional, required for tests) Download [Qt](https://www.qt.io/download-open-source/) and install it. 
+* Ensure that you have the latest Visual Studio installed and up-to-date (at least 2017).
+
 * Clone the repository with your favorite Git client, the needed submodules will be cloned by CMake when configuring. The command line version is : 
 ```
-    git clone https://github.com/OSSIA/libossia
+git clone --recursive https://github.com/OSSIA/libossia
 ```
-* Run a Visual Studio command prompt (for instance `VS2015 x86 Native Tools`).
+* You can either use the CMake integration shipping with Visual Studio (open the CMakeLists.txt file in VS), or install and run CMake manually. In that case, here are the additional following steps leading to a build : 
+
+* Install [CMake](https://cmake.org/download/) or update it if you have not already. Be sure to add it to PATH when the installer asks for it.
+* Run a Visual Studio command prompt (for instance `VS2017 x64 Native Tools`).
 * Find and save where the various libraries you installed are. For instance: 
 ```
-   set QTDIR=c:\Qt\5.7\msvc2015 # Should contain "bin", "doc", "include"...
-   set LIBOSSIA_DIR=c:\Users\Myself\GitHub\libossia # Where libossia was cloned.
+set LIBOSSIA_DIR=c:\Users\Myself\GitHub\libossia # Where libossia was cloned.
 ```
 * Create a build folder, and inside, run : 
 ```
-   cmake -DOSSIA_EXAMPLES=1 -DOSSIA_TESTING=1 -DCMAKE_PREFIX_PATH="%QTDIR%/lib/cmake/Qt5" "%LIBOSSIA_DIR%"
+cmake -DOSSIA_EXAMPLES=1 -DOSSIA_TESTING=1 "%LIBOSSIA_DIR%"
 ```
 Now CMake should have generated a Visual Studio solution (`.sln`) in this folder, that you can use for compiling and running.
 
-**_Note: The next iteration of Visual Studio (2017) will have a built-in CMake support so this command-line step won't be necessary._**
+
 
 ### Building the PureData external for Raspberry Pi 2/3 : 
 
@@ -107,7 +106,7 @@ In the docker image :
     export PATH=/opt/gcc-6/bin:/opt/cmake/bin:$PATH
     export LD_LIBRARY_PATH=/opt/gcc-6/lib
     
-    git clone https://github.com/OSSIA/libossia
+    git clone --recursive https://github.com/OSSIA/libossia
     
     (
       mkdir -p build; cd build
@@ -196,9 +195,6 @@ To compile, run:
 #### Setup
 Max implementation of libossia on MacOS can be built following these steps. (Note that this assumes you want the Max implementation only. If you are interested in other implementations, please follow the steps at the top of this page.)
 
-* First, if you have OS X 10.12, ensure that you have the latest Xcode 8 installed and up-to-date.
-If you're not on 10.12 for some reasons, you can still build libossia yourself but you need to use GCC.
-You can install it from brew (`brew install gcc`) and then configure build to use it instead of Apple Clang.
 * Install [Homebrew](https://brew.sh)
 * In a terminal, run : 
 ```
@@ -207,31 +203,32 @@ brew install wget cmake
 ```
 You can then clone the libossia repository:
 
-    git clone https://github.com/OSSIA/libossia
-
+```
+git clone --recursive https://github.com/OSSIA/libossia
+```
 
 #### Optional Max SDK setup
 
-[Max's SDK](https://cycling74.com/downloads/sdk) will be downloaded by CMake at configure time. If you want another version, place it into Max's package folder
+[Max's SDK](https://cycling74.com/downloads/sdk) will be downloaded by CMake at configure time. If you want another version, place it into Max's package folder.
 
 #### Building libossia for Max
 
 Then run the following commands from the terminal:
 ```
-    mkdir build-max 
-    cd build-max
-    cmake ../libossia -DOSSIA_MAX_ONLY=1 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install"
-    make -j8
-    make install -j8
+mkdir build-max 
+cd build-max
+cmake ../libossia -DOSSIA_MAX_ONLY=1 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install"
+make -j8
+make install -j8
 ```
 
-If you want to distribute the build to other OS versions, add ```-DOSSIA_OSX_RETROCOMPATIBILITY=1``` to the options
+If you want to distribute the build to other OS versions, add `-DOSSIA_OSX_RETROCOMPATIBILITY=1` to the options
 
-Then you should find the ossia-max under `build-max/ossia-install/ossia-max-package` folder. You can copy or symlink it to `~/Documents/Max 7/Package/` to load `ossia` at Max startup :
+Then you should find the ossia-max under `build-max/ossia-install/ossia-max-package` folder. You can copy or symlink it to `~/Documents/Max 8/Package/` to load `ossia` at Max startup :
 
-    mkdir -p $HOME/Documents/Max\ 7/Packages/ossia/extensions
+    mkdir -p $HOME/Documents/Max\ 8/Packages/ossia/extensions
     cd OSSIA/ossia-max
-    ln -s  ossia-max.mxo $HOME/Documents/Max\ 7/Packages/ossia/extensions/
+    ln -s  ossia-max.mxo $HOME/Documents/Max\ 8/Packages/ossia/extensions/
 
 
 ### Building ossia-pd:
@@ -252,12 +249,14 @@ You have to follow [the very first steps](https://github.com/OSSIA/libossia/wiki
 
 Run the following commands from the terminal:
 
-    git clone https://github.com/OSSIA/libossia
-    mkdir build-pd
-    cd build-pd
-    cmake ../libossia -DOSSIA_PD_ONLY=1 -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -GNinja
-    ninja
-    ninja install
+```
+git clone --recursive https://github.com/OSSIA/libossia
+mkdir build-pd
+cd build-pd
+cmake ../libossia -DOSSIA_PD_ONLY=1 -DOSSIA_PD_INSTALL_FOLDER="$HOME/pd-externals/ossia" -GNinja
+ninja
+ninja install
+```
 
 Depending on you platform you may need to specify another compiler with `-DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc-7 -DCMAKE_CXX_COMPILER=g++-7` options for example.
 Then you should find a package under `$HOME/pd-externals/ossia` folder.
@@ -267,7 +266,7 @@ Then open pd and add `ossia` to the libraries to load on startup and restart Pd.
 
 ### On Mac    
 
-**tested on a mac with python installed via homebrew**
+**Tested on a Mac with Python installed via Homebrew**
 
 - Python 2.7    
 ````cmake .. -DOSSIA_PYTHON_ONLY=1 -DCMAKE_INSTALL_PREFIX=${PWD}/ossia-install -DPYTHON_LIBRARY=$(python-config --prefix)/lib/libpython2.7.dylib -DPYTHON_EXECUTABLE=/usr/local/bin/python2  -DPYTHON_INCLUDE_DIR=$(python-config --prefix)/include/python2.7````    
@@ -276,7 +275,7 @@ Then open pd and add `ossia` to the libraries to load on startup and restart Pd.
 
 - Python 2.7 & 3.6
 ````
-make -j 4
+make -j4
 ````    
 
 It will create a wheel in `/your/build/folder/OSSIA/ossia-python/dist`
