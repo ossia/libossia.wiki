@@ -8,6 +8,7 @@ Each element in the following list should be independent from each other.
 ### Table of content
 
 - [Build libossia & tests on MacOS with QtCreator](https://github.com/OSSIA/libossia/wiki/Building#building-libossia-and-tests-on-macos-with-qtcreator)
+- [Build libossia & tests on MacOS on the command line](https://github.com/OSSIA/libossia/wiki/Building#building-libossia-and-tests-on-macos-on-the-command-line)
 - [Build libossia & tests on Windows](https://github.com/OSSIA/libossia/wiki/Building#building-libossia--tests-on-ms-windows-with-visual-studio)
 - [Build puredata implementation on Raspberry](https://github.com/OSSIA/libossia/wiki/Building#building-the-puredata-external-for-raspberry-pi-23-)
 - [Build from Android](https://github.com/OSSIA/libossia/wiki/Building#building-from-android)
@@ -17,17 +18,13 @@ Each element in the following list should be independent from each other.
 
 ### Building libossia and tests on macOS with QtCreator ###
 
-* First, if you have OS X 10.12, ensure that you have the latest Xcode 8 installed and up-to-date.
-If you're not on 10.12 for some reasons, you can still build libossia yourself but you need to use GCC.
-You can install it from brew (`brew install gcc`) and then configure build to use it instead of Apple Clang.
+* libossia requires Xcode 10.
 * Install [Homebrew](https://brew.sh)
 * In a terminal, run the following.
 
-_Note that if you're only interressed in ossia-pd, ossia-max or ossia-python, then you don't need Qt5. Just remove it from the `brew install` command line._
-
 ```
 brew update
-brew install wget cmake qt5
+brew install wget cmake
 ```
 
 * Clone the https://github.com/OSSIA/libossia repository, the needed submodules will be cloned by CMake when configuring: 
@@ -45,6 +42,30 @@ To enable the tests and examples, once the project is open:
 * Press "Apply Configuration Changes"
 
 If you are not on OS X 10.12, change `CMAKE_C_COMPILER` settings to `gcc` and `CMAKE_CXX_COMPILER` to `g++` in project settings and then "Apply Configuration Changes".
+
+### Building libossia and tests on macOS on the command line ###
+
+* libossia requires Xcode 10.
+* Install [Homebrew](https://brew.sh)
+* In a terminal, run the following.
+
+```
+brew update
+brew install wget cmake
+```
+
+* Clone the https://github.com/OSSIA/libossia repository, the needed submodules will be cloned by CMake when configuring: 
+```
+git clone https://github.com/OSSIA/libossia
+```
+
+* Make a build folder 
+```
+mkdir libossia-build
+cd libossia-build
+cmake ../libossia
+make -j4 # or more depending on your number of CPU cores
+```
 
 ### Building libossia & tests on MS Windows with Visual Studio ###
 * First, ensure that you have the latest Visual Studio installed and up-to-date.
