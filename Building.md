@@ -13,7 +13,8 @@ Each element in the following list should be independent from each other.
 - [Build puredata implementation on Raspberry](https://github.com/OSSIA/libossia/wiki/Building#building-the-puredata-external-for-raspberry-pi-23-)
 - [Build from Android](https://github.com/OSSIA/libossia/wiki/Building#building-from-android)
 - [Build Max implementation on macOS](https://github.com/OSSIA/libossia/wiki/Building#building-the-max-implementation-on-macos)
-- [Build puratedata implementation](https://github.com/OSSIA/libossia/wiki/Building#building-ossia-pd)
+- [Build Max implementation on Windows](https://github.com/OSSIA/libossia/wiki/Building#building-the-max-implementation-on-windows)
+- [Build PureData implementation](https://github.com/OSSIA/libossia/wiki/Building#building-ossia-pd)
 - [Build Python implementation](https://github.com/OSSIA/libossia/wiki/Building#building-ossia-python)
 
 ### Building libossia and tests on macOS with QtCreator ###
