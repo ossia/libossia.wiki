@@ -231,6 +231,34 @@ Then you should find the ossia-max under `build-max/ossia-install/ossia-max-pack
     ln -s  ossia-max.mxo $HOME/Documents/Max\ 8/Packages/ossia/extensions/
 
 
+### Building the Max implementation on Windows:
+#### Setup
+Max implementation of libossia on Windows can be built following these steps. (Note that this assumes you want the Max implementation only. If you are interested in other implementations, please follow the steps at the top of this page.)
+
+Clone the libossia repository:
+
+```
+git clone --recursive https://github.com/OSSIA/libossia
+```
+
+#### Optional Max SDK setup
+
+[Max's SDK](https://cycling74.com/downloads/sdk) will be downloaded by CMake at configure time. If you want another version, place it into Max's package folder.
+
+#### Building libossia for Max
+
+Then run the following commands from the terminal:
+```
+mkdir build-max 
+cd build-max
+cmake ../libossia -G"Visual Studio 15 2017 Win64" -T host=x64 -DOSSIA_MAX_ONLY=1 -DCMAKE_INSTALL_PREFIX=ossia-install -Wno-dev
+cmake --build . --config Release
+cmake --build . --config Release --target INSTALL
+```
+
+Then you should find the ossia-max package under `build-max/ossia-install/ossia-max-package` folder. 
+Copy the `ossia` folder inside `ossia-install/ossia-max-package` so that it ends up in your Max 8 packages folder (`Documents/Max\ 8/Packages/`)
+
 ### Building ossia-pd:
 
 #### Installing dependencies
