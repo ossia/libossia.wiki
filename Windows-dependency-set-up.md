@@ -3,7 +3,7 @@
 * Install chocolatey : https://chocolatey.org/docs/installation
 * Reboot your computer 
 * Download the Phidgets library : https://www.phidgets.com/docs/Language_-_C
-(Direct link : https://www.phidgets.com/downloads/phidget22/libraries/windows/Phidget22-windevel.zip) 
+  - Direct link : https://www.phidgets.com/downloads/phidget22/libraries/windows/Phidget22-windevel.zip
 
 * Install packages through an administrator cmd.exe (Right click on it, "Run as administrator")
 
@@ -46,3 +46,4 @@ cmake --build . --config Release --target install
 ```
 
 If everything builds correctly, you should have a Max package in the ossia-max folder.
+For instance, `c:\dev\build-libossia\ossia-max\ossia-max-package\ossia` is the folder to copy into `Documents\Max 8\Packages`
