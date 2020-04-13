@@ -1,5 +1,3 @@
-# Building ossia with Phidgets support from scratch
-
 * Install chocolatey : https://chocolatey.org/docs/installation
 * Reboot your computer 
 * Download the Phidgets library : https://www.phidgets.com/docs/Language_-_C
@@ -33,6 +31,7 @@ cd build
 
 cmake .. ^
   -DCMAKE_BUILD_TYPE=Release ^
+  -DOSSIA_STATIC=1 ^
   -DOSSIA_MAX=1 ^
   -DOSSIA_PROTOCOL_PHIDGETS=1 ^
   -DCMAKE_INSTALL_PREFIX=ossia-max ^
