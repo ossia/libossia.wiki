@@ -21,8 +21,9 @@ When removing an `[ossia.model]` instance, the corresponding `ossia::net::node_b
 
 # [ossia.remote]
 
-# `obj_register(T* x)` function
-This function search for an `ossia.device` or `ossia.client` instance. If there is no device, registration abord, because everything rely on a root object that defines a device. Then it looks for a parent `ossia.model` or `ossia.view` instance. If there is one, take its node pointer, if not, take the root device node. Then fire caller's `register_node(node)` method to register object to this node.
+When adding a new `ossia.remote` in the patcher, it will look for a node to register to.
+If it a a global address as argument, it will look it such a device exists (either local or remote device), if yes, it will look for the node and register to it. If the node doesn't exists it registers to device's `on_parameter_created()` callback and will register to the parameter once it's created. Then it is disconnected from the callback and connects to `on_parameter_removed()` callback instead.
 
-# `find_child_to_register()` function
-This function looks for potential childs to register. It looks for ossia.model/ossia.view and ossia.param/ossia.remote and return a vector of object to register.
+If it uses some pattern matching in name. It connects to relevant device, if there is no, a new device will trigger a new registration process on it. And it connects to `on_paramter_created()` callback and connect to matching nodes upon creation.
+
+If it uses relative or absolute address, it will look for the parent ossia.remote/ossia.device and look in that device.
