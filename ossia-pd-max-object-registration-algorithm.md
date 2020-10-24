@@ -26,6 +26,8 @@ If it a a global address as argument, it will look it such a device exists (eith
 
 If it uses some pattern matching in name. It connects to relevant device, if there is no, a new device will trigger a new registration process on it. And it connects to `on_paramter_created()` callback and connect to matching nodes upon creation.
 
-If it uses relative or absolute address, it will look for the parent ossia.remote/ossia.device and look in that device.
+If it uses relative or absolute address, it will look for the parent ossia.remote/ossia.device and look in that device. For relative address it should build the path to parent by iterating through all parent `ossia.model/view`.
 
 When opening a patcher, `ossia.remote` doesn't register itself : it waits for top most parent patcher that have not been loadbanged yet to trigger a registration process.
+
+When adding an `ossia.model` or `ossia.view`, it should register all children `ossia.remote` with relative address because their path might have changed.
