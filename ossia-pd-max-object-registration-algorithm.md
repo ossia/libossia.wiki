@@ -7,3 +7,8 @@ With global address, object will ask ossia-max instance for `devices` and `clien
 
 Once an object is registered, it triggers its children registration.
 That's all.
+
+## Max specific
+To register an object we need to iterate over patcher hierarchy. 
+Unfortunately in Mac it is not possible to query the patcher pointer of an object before the end of loadbang method. 
+That why the object self registration is delayed by an amount of 1 tick.
