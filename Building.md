@@ -193,9 +193,11 @@ To compile, run:
     )
 
 ### Building the Max implementation on MacOS:
-#### Setup
+
 Max implementation of libossia on MacOS can be built following these steps. (Note that this assumes you want the Max implementation only. If you are interested in other implementations, please follow the steps at the top of this page.)
 
+#### The long run
+##### Setup
 * Install [Homebrew](https://brew.sh)
 * In a terminal, run : 
 ```
@@ -208,14 +210,15 @@ You can then clone the libossia repository:
 git clone --recursive https://github.com/OSSIA/libossia
 ```
 
-#### Optional Max SDK setup
+##### Optional Max SDK setup
 
 [Max's SDK](https://cycling74.com/downloads/sdk) will be downloaded by CMake at configure time. If you want another version, place it into Max's package folder.
 
-#### Building libossia for Max
+##### Building libossia for Max
 
 Then run the following commands from the terminal:
 ```
+cd libossia-folder
 mkdir build-max 
 cd build-max
 cmake ../libossia -DOSSIA_MAX_ONLY=1 -DCMAKE_INSTALL_PREFIX="$PWD/ossia-install"
@@ -231,12 +234,31 @@ Then you should find the ossia-max under `build-max/ossia-install/ossia-max-pack
     cd OSSIA/ossia-max
     ln -s  ossia-max.mxo $HOME/Documents/Max\ 8/Packages/ossia/extensions/
 
+#### The short run
+
+All the steps above are concatenated in a script you can execute from a Terminal command line.
+
+    cd libossa-folder
+    cd tools
+    ./build-ossia-max.sh
+
+!!! WARNING !!! THIS WILL INSTALL AND UPGRADE HOMEBREW AUTOMATICALLY
+
+Then you should have an ossia package in your `~/Documents/Max 8/Packages/ossia` folder.
+
+To build a release package, use the `release` option:
+
+    ./build-ossia-max.sh release
+
+To make a fresh build from scratch (as opposed to incremental build), use the `clean` option:
+
+    ./build-ossia-max.sh clean
 
 ### Building the Max implementation on Windows:
 #### Setup
-Max implementation of libossia on Windows can be built following these steps. (Note that this assumes you want the Max implementation only. If you are interested in other implementations, please follow the steps at the top of this page.)
+Max implementation of `libossia` on Windows can be built following these steps. (Note that this assumes you want the Max implementation only. If you are interested in other implementations, please follow the steps at the top of this page.)
 
-Clone the libossia repository:
+Clone the `libossia` repository:
 
 ```
 git clone --recursive https://github.com/OSSIA/libossia
