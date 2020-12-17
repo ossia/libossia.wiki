@@ -256,6 +256,9 @@ To make a fresh build from scratch (as opposed to incremental build), use the `c
 
 ### Building the Max implementation on Windows:
 #### Setup
+
+Ensure that you have the latest Visual Studio installed and up-to-date (at least 2019).
+
 Max implementation of `libossia` on Windows can be built following these steps. (Note that this assumes you want the Max implementation only. If you are interested in other implementations, please follow the steps at the top of this page.)
 
 Clone the `libossia` repository:
