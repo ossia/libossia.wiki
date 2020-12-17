@@ -67,7 +67,7 @@ make -j4 # or more depending on your number of CPU cores
 ```
 
 ### Building libossia & tests on MS Windows with Visual Studio ###
-* Ensure that you have the latest Visual Studio installed and up-to-date (at least 2017).
+* Ensure that you have the latest Visual Studio installed and up-to-date (at least 2019).
 
 * Clone the repository with your favorite Git client, the needed submodules will be cloned by CMake when configuring. The command line version is : 
 ```
@@ -76,7 +76,7 @@ git clone --recursive https://github.com/OSSIA/libossia
 * You can either use the CMake integration shipping with Visual Studio (open the CMakeLists.txt file in VS), or install and run CMake manually. In that case, here are the additional following steps leading to a build : 
 
 * Install [CMake](https://cmake.org/download/) or update it if you have not already. Be sure to add it to PATH when the installer asks for it.
-* Run a Visual Studio command prompt (for instance `VS2017 x64 Native Tools`).
+* Run a Visual Studio command prompt (for instance `VS2019 x64 Native Tools`).
 * Find and save where the various libraries you installed are. For instance: 
 ```
 set LIBOSSIA_DIR=c:\Users\Myself\GitHub\libossia # Where libossia was cloned.
