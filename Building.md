@@ -257,7 +257,7 @@ To make a fresh build from scratch (as opposed to incremental build), use the `c
 ### Building the Max implementation on Windows:
 #### Setup
 
-Ensure that you have the latest Visual Studio installed and up-to-date (at least 2019).
+Ensure that you have the latest Visual Studio installed and **up-to-date** (at least 2019).
 
 Max implementation of `libossia` on Windows can be built following these steps. (Note that this assumes you want the Max implementation only. If you are interested in other implementations, please follow the steps at the top of this page.)
 
@@ -277,7 +277,7 @@ Then run the following commands from the terminal:
 ```
 mkdir build-max 
 cd build-max
-cmake ../libossia -G"Visual Studio 15 2017 Win64" -T host=x64 -DOSSIA_MAX_ONLY=1 -DCMAKE_INSTALL_PREFIX=ossia-install -Wno-dev
+cmake ../libossia -G"Visual Studio 16 2019" -T host=x64 -DOSSIA_MAX_ONLY=1 -DCMAKE_INSTALL_PREFIX=ossia-install -Wno-dev
 cmake --build . --config Release
 cmake --build . --config Release --target INSTALL
 ```
